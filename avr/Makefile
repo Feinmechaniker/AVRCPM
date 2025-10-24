@@ -75,7 +75,7 @@ ifdef TESTVERSION
   CDEFS += -DTESTVERSION=$(TESTVERSION)
 endif
 
-ASPATH = C:/Programme/Atmel/AVR\ Tools/AvrAssembler2
+ASPATH = c:\Program\ Files\ \(x86\)/Atmel/AVR\ Tools/AvrAssembler2
 DEFS = $(ASPATH)/Appnotes
 
 ifeq "$(OS)" "Windows_NT"
