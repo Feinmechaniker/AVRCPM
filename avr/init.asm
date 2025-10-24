@@ -70,10 +70,14 @@ cp_l:	lpm	xh,z+
 #if I2C_SUPPORT
 	ldi	temp,~((1<<SCL)|(1<<SDA))
 	out	DDRC,temp
+#else
+	out	DDRC,_255
 #endif
 #if DRAM_8BIT
 	ldi	temp,~(1<<RXD)
 	out	DDRB,temp
+#else
+	out	DDRB,_255
 #endif
 
 	outm8	TIMSK1,_0
