@@ -75,8 +75,12 @@
 ;  	temp = destreg
 
 .macro	mem_read_s
+	push	xh
+	push	xl
 	movw	xl,@0l
 	lcall	dram_read
+	pop	xl
+	pop	xh
 .endm
 
 ;----------------------------------------------
@@ -94,8 +98,12 @@
 ;	mem_read  destreg, memaddr
 
 .macro	mem_read_ds
+	push	xh
+	push	xl
 	movw	xl,@1l
 	lcall	dram_read
+	pop	xl
+	pop	xh
 	mov	@0,temp
 .endm
 
