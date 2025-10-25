@@ -38,7 +38,7 @@ else
   ASRC0 += dram-4bit.inc dram-4bit.asm hw-uart.asm 
 endif
 
-ASRC = $(ASRC0) svnrev.inc
+ASRC = $(ASRC0)
 #ASRC := $(ASRC0) svnrev.inc
 
 # Place -D or -U options here
