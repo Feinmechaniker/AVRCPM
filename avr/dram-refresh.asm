@@ -27,8 +27,9 @@
 	.cseg
 	
 	INTERRUPT OC2Aaddr
+#if ONLY_SRAM
 	reti					; only for SRAM	
-
+#else
 	sbis	P_RAS,ram_ras	;2
 	reti
 				;       CAS  RAS  
@@ -49,7 +50,7 @@
 	sbi	P_RAS,ram_ras	;2       1|  |0   
 				;        1|   1|  
 	reti			;4  --> 21 cycles
-
+#endif
 
 ; vim:set ts=8 noet nowrap
 
