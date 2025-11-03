@@ -89,6 +89,9 @@
 ; Uncomment to disable ADC support
 ;#define ADC_SUPPORT 0
 
+; Uncomment and set to 0, if you don't use refresh.
+;#define ONLY_SRAM 1
+
 ;-----------------------------------------------------------------------
 ;Debugging aids
 
@@ -253,6 +256,10 @@
 
 #ifndef I2C_UART_SUPPORT
   #define I2C_UART_SUPPORT     I2C_SUPPORT
+#endif
+
+#ifndef ONLY_SRAM
+  #define ONLY_SRAM 1 
 #endif
 
 /* -MH- */
