@@ -1003,7 +1003,7 @@ dskdbgboot:
 dskdbg1:
 	ldd	temp,y+o_seekdsk
 	subi	temp,-('A')
-	rcall	uartputc
+	lcall	uartputc
 	printstring ": trk "
 	ldd 	temp2,y+o_seektrk+1
 	ldd 	temp,y+o_seektrk

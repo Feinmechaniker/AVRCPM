@@ -38,7 +38,7 @@ else
   ASRC0 += dram-4bit.inc dram-4bit.asm hw-uart.asm 
 endif
 
-ASRC = $(ASRC0) svnrev.inc
+ASRC = $(ASRC0)
 #ASRC := $(ASRC0) svnrev.inc
 
 # Place -D or -U options here
@@ -75,7 +75,7 @@ ifdef TESTVERSION
   CDEFS += -DTESTVERSION=$(TESTVERSION)
 endif
 
-ASPATH = C:/Programme/Atmel/AVR\ Tools/AvrAssembler2
+ASPATH = c:\Program\ Files\ \(x86\)/Atmel/AVR\ Tools/AvrAssembler2
 DEFS = $(ASPATH)/Appnotes
 
 ifeq "$(OS)" "Windows_NT"
@@ -105,7 +105,7 @@ conf-val = $(shell $(AWK) -vID=$(strip $1) '$$1$$2 ~ "\#define"ID {print $$3}' $
 
 # Programming support using avrdude. Settings and variables.
 
-AVRDUDE_PROGRAMMER = dragon_isp
+AVRDUDE_PROGRAMMER = usbasp
 AVRDUDE_PORT = usb
 
 AVRDUDE_WRITE_FLASH = -U flash:w:$(TARGET).hex

@@ -36,10 +36,10 @@
 ;#define atmega328p
 
 ; MCU frequency in Hz.
-;#define F_CPU 20000000
+#define F_CPU 16000000
 
 ; Set this to 0, if you have a (one) DRAM chip whith 4 Bit data bus.
-;#define DRAM_8BIT 1
+#define DRAM_8BIT 0
 
 ; Baudrate of serial port (console).
 ; #define BAUD 115200
@@ -47,23 +47,23 @@
 ; I2C_SUPPORT defaults to 1 on 8-bit-ram systems and must be 0 on 4-bit-ram systems.
 ; Set this do 0, if you don't have  I2C peripherals and want to save some flash
 ; or use the I2C pins for other purposes.
-;#define I2C_SUPPORT
+#define I2C_SUPPORT 0
 
 ; Support for the SC16IS740 I2C UART chip is included automatically, when
 ; I2C support is enabled. Uncomment and set to 0 if you don't want support for
 ; the SC16IS740.
-;#define I2C_UART_SUPPORT 1
+#define I2C_UART_SUPPORT 0
 
 ; -MH-
 ; Support for the MCP23017 I2C 16-bit GPIO chip is included automatically, when
 ; I2C support is enabled. Uncomment and set to 0 if you don't want support for
 ; the MCP23017.
-;#define I2C_MCP23017_SUPPORT 1
+#define I2C_MCP23017_SUPPORT 0
 
 ; Support for the PCF8574 I2C 8-bit GPIO chip is included automatically, when
 ; I2C support is enabled. Uncomment and set to 0 if you don't want support for
 ; the PCF8574.
-;#define I2C_PCF8574_SUPPORT 1
+#define I2C_PCF8574_SUPPORT 0
 ; -MH-
 
 
@@ -87,7 +87,10 @@
 ;#define MMCBOOTLOADER 1
 
 ; Uncomment to disable ADC support
-;#define ADC_SUPPORT 0
+#define ADC_SUPPORT 0
+
+; Uncomment and set to 0, if you don't use refresh.
+;#define ONLY_SRAM 1
 
 ;-----------------------------------------------------------------------
 ;Debugging aids
@@ -253,6 +256,10 @@
 
 #ifndef I2C_UART_SUPPORT
   #define I2C_UART_SUPPORT     I2C_SUPPORT
+#endif
+
+#ifndef ONLY_SRAM
+  #define ONLY_SRAM 1 
 #endif
 
 /* -MH- */
